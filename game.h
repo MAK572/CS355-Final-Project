@@ -11,8 +11,8 @@
  */
 
 // Prevents header file from being included multiple times
-#ifdef Game_H
-#define Game_H
+#ifndef GAME_H
+#define GAME_H
 
 /*
  * Author: Marcus Kabel
