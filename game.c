@@ -235,3 +235,57 @@ static int lastDirection = RIGHT;
     lastDirection = direction;
 
  }
+
+ /*
+ * Author: Marcus Kabel
+ * Function: checkWallCollision()
+ *
+ * Purpose:
+ * Checks if the head of the snake has moved
+ * outside the boundaries of the playing area.
+ * Returns 1 if a collision occurs, otherwise 0.
+ */
+
+ int checkWallCollision(void) {
+
+    // Check left and right boundaries
+    if (snakeX[0] < 0 || snakeX[0] >= WIDTH) {
+        return 1;
+    }
+
+    // Check top and bottom boundaries
+    if (snakeY[0] < 0 || snakeY[0] >= HEIGHT) {
+        return 1;
+    }
+
+    // No wall collision
+    return 0;
+}
+
+/*
+ * Author: Marcus Kabel
+ * Function: checkSelfCollision()
+ *
+ * Purpose:
+ * Checks whether the head of the snake has collided
+ * with any of its own body segments.
+ * Returns 1 if a collision occurs, otherwise 0.
+ */
+
+ int checkSelfCollision(void) {
+
+    // Compare the head with each body segment
+    for (int i = 1; i < snakeLength; i++) {
+
+        // Check if both coordinates match
+        if (snakeX[0] == snakeX[i] &&
+            snakeY[0] == snakeY[i]) {
+
+            // Self collision detected
+            return 1;
+        }
+    }
+
+    // No self collision
+    return 0;
+}
