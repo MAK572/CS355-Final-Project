@@ -41,6 +41,15 @@ int gameOver = 0;   // Game has not ended
 int gameWon = 0;    // Player has not won
 int quitGame = 0;   // Player has not quit
 
+// Store previous position of the tail
+
+static int oldTailX;
+static int oldTailY;
+
+// Store last movement direction, prevents snake from reversing on itself
+
+static int lastDirection = RIGHT;
+
 /*
  * Author: Marcus Kabel
  * Function: initializeGame()
@@ -57,6 +66,8 @@ int quitGame = 0;   // Player has not quit
     snakeLength = 3;    // Reset snake to starting length
 
     direction = RIGHT;  // Set starting direction
+
+    lastDirection = RIGHT; // Reset previous movement direction
 
     score = 0;          // Reset player score
 
@@ -130,5 +141,97 @@ int quitGame = 0;   // Player has not quit
          }
 
      } while (validPosition == 0);
+
+ }
+
+ /*
+ * Author: Marcus Kabel
+ * Function: changeDirection()
+ *
+ * Purpose:
+ * Changes the movement direction of the snake.
+ * Prevents the snake from moving directly backward
+ * into its own body.
+ */
+
+ void changeDirection(int newDirection) {
+
+    // Prevent invalid direction values
+    if (newDirection < UP || newDirection > RIGHT) {
+        return;
+ }
+    // Prevent reversing (up to down)
+    if (lastDirection == UP && newDirection == DOWN) {
+        return;
+    }
+
+    // Prevent reversing (down to up)
+    if (lastDirection == DOWN && newDirection == UP) {
+        return;
+    }
+
+    // Prevent reversing (left to right)
+    if (lastDirection == LEFT && newDirection == RIGHT) {
+        return;
+    }
+
+
+    // Prevent reversing (right to left)
+    if (lastDirection == RIGHT && newDirection == LEFT) {
+        return;
+    }
+
+    // Update snake direction
+    direction = newDirection;
+}
+
+/*
+ * Author: Marcus Kabel
+ * Function: moveSnake()
+ *
+ * Purpose:
+ * Moves the snake one position in its current direction.
+ * Each body segment moves into the previous position
+ * of the segment in front of it.
+ */
+
+ void moveSnake(void){
+
+    // Save current tail position before moving, incase of growth
+
+    oldTailX = snakeX[snakeLength - 1];
+    oldTailY = snakeY[snakeLength - 1];
+
+    // Move each body segment into previous position of the segment in front
+     for (int i = snakeLength - 1; i > 0; i--) {
+
+        snakeX[i] = snakeX[i - 1]; // Update horizontal position
+
+        snakeY[i] = snakeY[i - 1]; // Update vertical position
+    }
+
+    // Move the head of the snake according to current direction
+
+    switch (direction) {
+
+        case UP:
+            snakeY[0]--; // Move head upward
+            break;
+
+        case DOWN:
+            snakeY[0]++; // Move head downward
+            break;
+
+        case LEFT:
+            snakeX[0]--; // Move head left
+            break;
+
+        case RIGHT:
+            snakeX[0]++; // Move head right
+            break;
+    }
+
+    // Save the direction used for this movement
+    lastDirection = direction;
 
  }
