@@ -289,3 +289,56 @@ static int lastDirection = RIGHT;
     // No self collision
     return 0;
 }
+
+/*
+ * Author: Marcus Kabel
+ * Function: checkFoodCollision()
+ *
+ * Purpose:
+ * Checks whether the head of the snake has reached
+ * the current location of the food.
+ * Returns 1 if food is consumed, otherwise 0.
+ */
+
+
+int checkFoodCollision(void) {
+
+    // Compare the head coordinates with the food coordinates
+    if (snakeX[0] == foodX &&
+        snakeY[0] == foodY) {
+
+        // Food has been consumed
+        return 1;
+    }
+
+    // Food has not been consumed
+    return 0;
+}
+
+/*
+ * Author: Marcus Kabel
+ * Function: growSnake()
+ *
+ * Purpose:
+ * Increases the length of the snake by one segment
+ * Increases the player's score when food is consumed.
+ */
+
+ void growSnake(void) {
+
+    // Prevents the snake from exceeding its maximum length
+    if (snakeLength >= MAX_LENGTH) {
+        return;
+    }
+
+    // Add a new segment at the previous tail position
+    snakeX[snakeLength] = oldTailX;
+    snakeY[snakeLength] = oldTailY;
+
+    // Increase the length of the snake
+    snakeLength++;
+
+    // Increase the player's score
+    score++;
+}
+
