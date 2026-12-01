@@ -11,6 +11,7 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include "game.h"
 
 /*
@@ -241,6 +242,190 @@ int main(void) {
     } else {
         printf("Test 10 - Quit Condition: FAIL\n");
     }
+
+    /*
+ * Author: Marcus Kabel
+ * Purpose: Test the progressive scoring multiplier
+ * as the snake consumes additional food.
+ */
+
+initializeGame();
+
+srand(1);
+
+int validMultiplier = 1;
+
+// Simulate consuming 30 food items
+for (int i = 0; i < 30; i++) {
+
+    int previousScore = score;
+
+    // Calculate expected points
+    int expectedPoints = (i / 5) + 1;
+
+    // Simulate movement and food consumption
+    moveSnake();
+    growSnake();
+
+    // Calculate the points received
+    int pointsReceived = score - previousScore;
+
+    // Check normal points or points with bonus
+    if (pointsReceived != expectedPoints &&
+        pointsReceived != expectedPoints + 5) {
+
+        validMultiplier = 0;
+    }
+}
+
+if (validMultiplier == 1 && snakeLength == 33) {
+
+    printf("Test 11 - Progressive Scoring: PASS\n");
+
+} else {
+
+    printf("Test 11 - Progressive Scoring: FAIL\n");
+}
+
+/*
+ * Author: Marcus Kabel
+ * Purpose: Verify that random bonus points are
+ * awarded and occur at a reasonable frequency.
+ */
+
+initializeGame();
+
+srand(2);
+
+int bonusCount = 0;
+int totalFood = 0;
+
+// Simulate multiple games
+for (int j = 0; j < 100; j++) {
+
+    initializeGame();
+
+    // Use a different random seed for each simulation
+    srand(j + 1);
+
+    // Simulate consuming 30 food items
+    for (int i = 0; i < 30; i++) {
+
+        int previousScore = score;
+        int expectedPoints = (i / 5) + 1;
+
+        moveSnake();
+        growSnake();
+
+        int pointsReceived = score - previousScore;
+
+        // Check if bonus points were awarded
+        if (pointsReceived == expectedPoints + 5) {
+
+            bonusCount++;
+        }
+
+        totalFood++;
+    }
+}
+
+// Calculate the percentage of bonus rewards
+double bonusPercentage =
+    (double)bonusCount / totalFood * 100;
+
+printf("Bonus percentage: %.2f%%\n", bonusPercentage);
+
+// Verify that the bonus percentage is reasonable
+if (bonusPercentage >= 7.0 &&
+    bonusPercentage <= 13.0) {
+
+    printf("Test 12 - Random Bonus Points: PASS\n");
+
+} else {
+
+    printf("Test 12 - Random Bonus Points: FAIL\n");
+}
+
+/*
+ * Author: Marcus Kabel
+ * Purpose: Verify that food becomes more likely
+ * to appear along the edges as difficulty increases.
+ */
+
+int edgeCounts[4] = {0, 0, 0, 0};
+int validPlacement = 1;
+
+initializeGame();
+
+srand(3);
+
+/*
+ * Author: Marcus Kabel
+ * Purpose: Test food placement at each of the
+ * four difficulty levels.
+ */
+
+for (int level = 0; level < 4; level++) {
+
+    // Increase food consumed for each difficulty level
+    if (level > 0) {
+
+        for (int i = 0; i < 10; i++) {
+
+            moveSnake();
+            growSnake();
+        }
+    }
+
+    // Generate 1000 food positions at each level
+    for (int i = 0; i < 1000; i++) {
+
+        generateFood();
+
+        // Check if food appears along an edge
+        if (foodX == 0 || foodX == WIDTH - 1 ||
+            foodY == 0 || foodY == HEIGHT - 1) {
+
+            edgeCounts[level]++;
+        }
+
+        // Check that food remains inside the playing area
+        if (foodX < 0 || foodX >= WIDTH ||
+            foodY < 0 || foodY >= HEIGHT) {
+
+            validPlacement = 0;
+        }
+
+        // Check that food does not overlap the snake
+        for (int j = 0; j < snakeLength; j++) {
+
+            if (foodX == snakeX[j] &&
+                foodY == snakeY[j]) {
+
+                validPlacement = 0;
+            }
+        }
+    }
+}
+
+// Display results for each difficulty level
+printf("Easy edge placements: %d/1000\n", edgeCounts[0]);
+printf("Medium edge placements: %d/1000\n", edgeCounts[1]);
+printf("Hard edge placements: %d/1000\n", edgeCounts[2]);
+printf("Expert edge placements: %d/1000\n", edgeCounts[3]);
+
+// Verify that edge placement increases with difficulty
+if (edgeCounts[0] < edgeCounts[1] &&
+    edgeCounts[1] < edgeCounts[2] &&
+    edgeCounts[2] < edgeCounts[3] &&
+    validPlacement == 1) {
+
+    printf("Test 13 - Progressive Difficulty: PASS\n");
+
+} else {
+
+    printf("Test 13 - Progressive Difficulty: FAIL\n");
+}
 
     printf("\nTesting Complete\n");
 
