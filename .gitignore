@@ -53,3 +53,12 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Compiled object files
+*.o
+
+# Snake game executable
+snake
+
+# Independent testing executable
+test_game
