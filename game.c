@@ -342,3 +342,75 @@ int checkFoodCollision(void) {
     score++;
 }
 
+/*
+ * Author: Marcus Kabel
+ * Function: checkWin()
+ *
+ * Purpose:
+ * Determines whether the snake has reached the
+ * required length to win the game.
+ * Updates the game status if the player wins.
+ */
+
+ void checkWin(void) {
+
+    // Check if the snake has reached the length to win
+    if (snakeLength >= WIN_LENGTH) {
+
+        gameWon = 1;    // Player has won
+
+        gameOver = 1;   // Game Over
+    }
+}
+
+/*
+ * Author: Marcus Kabel
+ * Function: updateGame()
+ *
+ * Purpose:
+ * Updates the game during each movement cycle.
+ * Handles snake movement, collision detection,
+ * food consumption, growth, and winning conditions.
+ */
+
+ void updateGame(void) {
+
+    // Do not update if the game has ended or the player quit
+    if (gameOver == 1 || quitGame == 1) {
+        return;
+    }
+
+     // Move the snake in its current direction
+    moveSnake();
+
+    // Check if the snake has collided with the wall or its own body
+     if (checkWallCollision() == 1 ||
+        checkSelfCollision() == 1) {
+
+        gameOver = 1;   // Game Over
+        gameWon = 0;    // Player has lost
+
+        return;
+    }
+
+      /*
+     * Author: Marcus Kabel
+     * Purpose: Check if the snake has consumed food.
+     * Increase the snake's length and score, check
+     * for a win, and generate new food if needed.
+     */
+
+    if (checkFoodCollision() == 1) {
+
+         // Increase the snake's length and score
+        growSnake();
+
+        // Check if the player has won
+        checkWin();
+
+        // Generate new food if the game is still running
+        if (gameOver == 0) {
+            generateFood();
+        }
+    }
+}
