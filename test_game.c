@@ -112,9 +112,9 @@ int main(void) {
     updateGame();
 
     if (snakeLength == 4 &&
-        score == 1 &&
-        snakeX[3] == WIDTH / 2 - 2 &&
-        snakeY[3] == HEIGHT / 2) {
+    (score == 1 || score == 6) &&
+    snakeX[3] == WIDTH / 2 - 2 &&
+    snakeY[3] == HEIGHT / 2) {
 
         printf("Test 5 - Food and Growth: PASS\n");
 

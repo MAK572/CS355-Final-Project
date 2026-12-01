@@ -356,6 +356,19 @@ int checkFoodCollision(void) {
 
     // Increase the number of food items consumed
     foodEaten++;
+
+    /*
+     * Author: Marcus Kabel
+    * Purpose: Provide a 10 percent chance of earning
+    * five additional bonus points when consuming food.
+    */
+
+    if (rand() % 10 == 0) {
+
+    // Award five additional bonus points
+    score += 5;
+}
+
 }
 
 /*
