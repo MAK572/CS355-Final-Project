@@ -126,6 +126,56 @@ static int foodEaten = 0;
         foodY = rand() % HEIGHT;
 
         /*
+ * Author: Marcus Kabel
+ * Purpose: Increase the difficulty of food placement
+ * as the player consumes more food.
+ */
+
+int edgeChance = 0;
+
+// Determine difficulty based on food consumed
+if (foodEaten >= 30) {
+    edgeChance = 75;
+}
+else if (foodEaten >= 20) {
+    edgeChance = 50;
+}
+else if (foodEaten >= 10) {
+    edgeChance = 25;
+}
+
+/*
+ * Author: Marcus Kabel
+ * Purpose: Randomly place food along one of the
+ * four edges based on the current difficulty.
+ */
+
+if (rand() % 100 < edgeChance) {
+
+    // Randomly select one of the four edges
+    int edge = rand() % 4;
+
+    switch (edge) {
+
+        case 0:
+            foodY = 0;          // Top edge
+            break;
+
+        case 1:
+            foodY = HEIGHT - 1; // Bottom edge
+            break;
+
+        case 2:
+            foodX = 0;          // Left edge
+            break;
+
+        case 3:
+            foodX = WIDTH - 1;  // Right edge
+            break;
+    }
+}
+
+        /*
          * Author: Marcus Kabel
          * Purpose: Check every snake segment to make
          * sure food does not appear inside the snake.
