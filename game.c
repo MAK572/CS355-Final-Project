@@ -50,6 +50,9 @@ static int oldTailY;
 
 static int lastDirection = RIGHT;
 
+// Track the number of food items consumed, determines score multiplier
+static int foodEaten = 0;
+
 /*
  * Author: Marcus Kabel
  * Function: initializeGame()
@@ -70,6 +73,8 @@ static int lastDirection = RIGHT;
     lastDirection = RIGHT; // Reset previous movement direction
 
     score = 0;          // Reset player score
+
+    foodEaten = 0;      // Reset the number of food items consumed
 
     //Reset all game status variables
     gameOver = 0;
@@ -338,8 +343,19 @@ int checkFoodCollision(void) {
     // Increase the length of the snake
     snakeLength++;
 
+    /*
+    * Author: Marcus Kabel
+     * Purpose: Increase the score multiplier every
+    * five food items consumed.
+    */
+
+    int multiplier = (foodEaten / 5) + 1;
+
     // Increase the player's score
-    score++;
+    score += multiplier;
+
+    // Increase the number of food items consumed
+    foodEaten++;
 }
 
 /*
