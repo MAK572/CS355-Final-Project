@@ -48,15 +48,18 @@
 
 if (has_colors()) {
 
-    // Enable ncurses color support
+   // Enable ncurses color support
     start_color();
 
+    // Use the terminal's default background color
+    use_default_colors();
+
     // Define the color pairs
-    init_pair(1, COLOR_GREEN, COLOR_BLACK);
-    init_pair(2, COLOR_RED, COLOR_BLACK);
-    init_pair(3, COLOR_CYAN, COLOR_BLACK);
-    init_pair(4, COLOR_YELLOW, COLOR_BLACK);
-    init_pair(5, COLOR_WHITE, COLOR_BLACK);
+    init_pair(1, COLOR_GREEN, -1);
+    init_pair(2, COLOR_RED, -1);
+    init_pair(3, COLOR_CYAN, -1);
+    init_pair(4, COLOR_YELLOW, -1);
+    init_pair(5, COLOR_WHITE, -1);
 }
 
 }
@@ -211,6 +214,9 @@ void drawSnake(void) {
  */
 
  void drawGame(void) {
+
+     // Reset terminal color and formatting attributes
+    attrset(A_NORMAL);
 
     // Clear the previous game display
     erase();
