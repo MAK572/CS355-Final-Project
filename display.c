@@ -39,6 +39,26 @@
 
     // Prevents the game from waiting for keyboard input
     nodelay(stdscr, TRUE);
+
+    /*
+ * Author: Marcus Kabel
+ * Purpose: Initialize color pairs for the snake,
+ * food, border, score, and keyboard instructions.
+ */
+
+if (has_colors()) {
+
+    // Enable ncurses color support
+    start_color();
+
+    // Define the color pairs
+    init_pair(1, COLOR_GREEN, COLOR_BLACK);
+    init_pair(2, COLOR_RED, COLOR_BLACK);
+    init_pair(3, COLOR_CYAN, COLOR_BLACK);
+    init_pair(4, COLOR_YELLOW, COLOR_BLACK);
+    init_pair(5, COLOR_WHITE, COLOR_BLACK);
+}
+
 }
 
 /*
@@ -49,6 +69,9 @@
  */
 
  void drawBorder(void) {
+
+    // Enable the cyan border color
+    attron(COLOR_PAIR(3));
 
     //Horizontal borders
   for (int x = 0; x < WIDTH + 2; x++) {
@@ -69,6 +92,8 @@
         // Draw the right border
         mvaddch(y + 2, WIDTH + 1, '#');
     }
+    // Disable the cyan border color
+    attroff(COLOR_PAIR(3));
 }
    
 /*
@@ -81,6 +106,9 @@
 
 void drawSnake(void) {
 
+    // Enable the green snake color
+    attron(COLOR_PAIR(1));
+
     // Loops through each segment of the snake to display it
         for (int i = 0; i < snakeLength; i++) {
 
@@ -91,8 +119,15 @@ void drawSnake(void) {
     // Draw the head of the snake
      if (i == 0) {
 
+        // Make the snake head bold
+        attron(A_BOLD);
+
                 mvaddch(snakeY[i] + 3,
                         snakeX[i] + 1, '@');
+
+            // Disable bold formatting
+            attroff(A_BOLD);       
+
             }
 
             // Draw the body of the snake
@@ -103,6 +138,10 @@ void drawSnake(void) {
             }
         }
     }
+
+    // Disable the green snake color
+    attroff(COLOR_PAIR(1));
+
 }
 
 /*
@@ -118,8 +157,16 @@ void drawSnake(void) {
     // Only display food if the player has not won
     if (gameWon == 0) {
 
+        // Enable red color and bold formatting
+        attron(COLOR_PAIR(2));
+         attron(A_BOLD);
+
         // Draw the food at its current location
         mvaddch(foodY + 3, foodX + 1, '*');
+
+        // Disable red color and bold formatting
+        attroff(A_BOLD);
+        attroff(COLOR_PAIR(2));
     }
 }
 
@@ -130,14 +177,29 @@ void drawSnake(void) {
  * Displays the player's current score, snake
  * length, and the length required to win.
  */
- void drawScore(void) {
+
+    void drawScore(void) {
+
+    // Enable cyan color and bold formatting
+    attron(COLOR_PAIR(3));
+    attron(A_BOLD);
 
     // Display the game title
     mvprintw(0, 0, "CS355 - SNAKE GAME");
 
+    // Disable cyan color and bold formatting
+    attroff(A_BOLD);
+    attroff(COLOR_PAIR(3));
+
+    // Enable yellow color
+    attron(COLOR_PAIR(4));
+
     // Display the score and current snake length
     mvprintw(1, 0, "Score: %d  Length: %d/%d",
              score, snakeLength, WIN_LENGTH);
+
+    // Disable yellow color
+    attroff(COLOR_PAIR(4));
 }
 
 /*
@@ -165,9 +227,15 @@ void drawSnake(void) {
     // Display the snake
     drawSnake();
 
+    // Enable white color
+    attron(COLOR_PAIR(5));
+
     // Display the keyboard controls
     mvprintw(HEIGHT + 5, 0,
              "WASD / Arrows: Move   Q: Quit");
+
+    // Disable white color
+    attroff(COLOR_PAIR(5));         
 
     // Update the visible terminal screen
     refresh();
@@ -249,13 +317,29 @@ void drawSnake(void) {
     // Check if the player won
     else if (gameWon == 1) {
 
+        // Enable green color and bold formatting
+        attron(COLOR_PAIR(1));
+        attron(A_BOLD);
+
         mvprintw(2, 0, "Congratulations! You Win!");
+
+        // Disable green color and bold formatting
+        attroff(A_BOLD);
+        attroff(COLOR_PAIR(1));
     }
 
     // Otherwise the player lost
     else {
 
+        // Enable red color and bold formatting
+        attron(COLOR_PAIR(2));
+        attron(A_BOLD);
+
         mvprintw(2, 0, "Game Over! You Lose!");
+
+        // Disable red color and bold formatting
+        attroff(A_BOLD);
+        attroff(COLOR_PAIR(2));
     }
 
     // Display the player's final score
