@@ -31,7 +31,8 @@
     initializeDisplay();
 
     // Verify that the terminal is large enough
-    if (LINES < HEIGHT + 6 || COLS < 32) {
+    if (LINES < HEIGHT + 6 ||
+    COLS < (WIDTH + 2) * 2 + 1) {
 
         closeDisplay();
 

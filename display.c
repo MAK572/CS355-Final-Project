@@ -77,7 +77,7 @@ if (has_colors()) {
     attron(COLOR_PAIR(3));
 
     //Horizontal borders
-  for (int x = 0; x < WIDTH + 2; x++) {
+  for (int x = 0; x < (WIDTH + 2) * 2; x++) {
 
         // Draw the top border
         mvaddch(2, x, '#');
@@ -86,15 +86,15 @@ if (has_colors()) {
         mvaddch(HEIGHT + 3, x, '#');
     }
 
-    // Vertical borders
-     for (int y = 0; y < HEIGHT + 2; y++) {
+    //Vertical Borders
+    for (int y = 0; y < HEIGHT + 2; y++) {
 
-        // Draw the left border
-        mvaddch(y + 2, 0, '#');
+    // Draw the left border
+    mvaddstr(y + 2, 0, "##");
 
-        // Draw the right border
-        mvaddch(y + 2, WIDTH + 1, '#');
-    }
+    // Draw the right border
+    mvaddstr(y + 2, (WIDTH + 1) * 2, "##");
+}
     // Disable the cyan border color
     attroff(COLOR_PAIR(3));
 }
@@ -125,8 +125,8 @@ void drawSnake(void) {
         // Make the snake head bold
         attron(A_BOLD);
 
-                mvaddch(snakeY[i] + 3,
-                        snakeX[i] + 1, '@');
+                mvaddstr(snakeY[i] + 3,
+                    (snakeX[i] + 1) * 2, "@@");
 
             // Disable bold formatting
             attroff(A_BOLD);       
@@ -136,8 +136,8 @@ void drawSnake(void) {
             // Draw the body of the snake
             else {
 
-                mvaddch(snakeY[i] + 3,
-                        snakeX[i] + 1, 'O');
+                mvaddstr(snakeY[i] + 3,
+                    (snakeX[i] + 1) * 2, "OO");
             }
         }
     }
@@ -165,7 +165,7 @@ void drawSnake(void) {
          attron(A_BOLD);
 
         // Draw the food at its current location
-        mvaddch(foodY + 3, foodX + 1, '*');
+        mvaddstr(foodY + 3, (foodX + 1) * 2, "**");
 
         // Disable red color and bold formatting
         attroff(A_BOLD);
