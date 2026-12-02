@@ -355,7 +355,7 @@ void drawSnake(void) {
     mvprintw(5, 0, "Final Length: %d", snakeLength);
 
     // Display instructions for exiting
-    mvprintw(7, 0, "Press any key to exit.");
+    mvprintw(7, 0, "Press ENTER to exit.");
 
     // Update the terminal screen
     refresh();
@@ -366,8 +366,23 @@ void drawSnake(void) {
     // Clear any remaining keyboard input
     flushinp();
 
-    // Wait for the player to press a key
-    getch();
+     /*
+     * Author: Marcus Kabel
+    * Purpose: Wait for the player to press ENTER
+    * to prevent movement keys from accidentally
+    * closing the ending screen.
+    */
+
+        int key;
+
+        // Wait for the player to press ENTER
+        do {
+
+        key = getch();
+
+        } while (key != '\n' && key != '\r' &&
+         key != KEY_ENTER);
+
 }
 
 /*
