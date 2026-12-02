@@ -173,5 +173,126 @@ void drawSnake(void) {
     refresh();
 }
 
+/*
+ * Author: Marcus Kabel
+ * Function: handleInput()
+ * Purpose:
+ * Reads keyboard input and changes the snake's
+ * direction or allows the player to quit.
+ */
+
+ void handleInput(void) {
+
+    // Read the current keyboard input
+    int key = getch();
+
+    // Determine which key was pressed, performs the action
+     switch (key) {
+
+        // Move the snake up
+        case KEY_W:
+        case 'W':
+        case KEY_UP:
+            changeDirection(UP);
+            break;
+
+        // Move the snake down
+        case KEY_S:
+        case 'S':
+        case KEY_DOWN:
+            changeDirection(DOWN);
+            break;
+
+        // Move the snake left
+        case KEY_A:
+        case 'A':
+        case KEY_LEFT:
+            changeDirection(LEFT);
+            break;
+
+        // Move the snake right
+        case KEY_D:
+        case 'D':
+        case KEY_RIGHT:
+            changeDirection(RIGHT);
+            break;
+
+        // Allow the player to quit
+        case KEY_Q:
+        case 'Q':
+            quitGame = 1;
+            break;
+    }
+}
+
+/*
+ * Author: Marcus Kabel
+ * Function: showEndScreen()
+ * Purpose:
+ * Displays the final game result, score,
+ * and snake length before exiting.
+ */
+
+ void showEndScreen(void) {
+
+    // Clear the game display
+    clear();
+
+    //Determines how the games ended, displays appropriate messages
+
+      // Check if the player quit
+    if (quitGame == 1) {
+
+        mvprintw(2, 0, "Game Quit");
+    }
+
+    // Check if the player won
+    else if (gameWon == 1) {
+
+        mvprintw(2, 0, "Congratulations! You Win!");
+    }
+
+    // Otherwise the player lost
+    else {
+
+        mvprintw(2, 0, "Game Over! You Lose!");
+    }
+
+    // Display the player's final score
+    mvprintw(4, 0, "Final Score: %d", score);
+
+    // Display the snake's final length
+    mvprintw(5, 0, "Final Length: %d", snakeLength);
+
+    // Display instructions for exiting
+    mvprintw(7, 0, "Press any key to exit.");
+
+    // Update the terminal screen
+    refresh();
+
+    // Allow the program to wait for keyboard input
+    nodelay(stdscr, FALSE);
+
+    // Clear any remaining keyboard input
+    flushinp();
+
+    // Wait for the player to press a key
+    getch();
+}
+
+/*
+ * Author: Marcus Kabel
+ * Function: closeDisplay()
+ * Purpose:
+ * Closes the ncurses library and restores
+ * the terminal to its normal operating state.
+ */
+
+ void closeDisplay(void) {
+
+    // End the ncurses session
+    endwin();
+}
+
 
 
